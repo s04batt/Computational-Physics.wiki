@@ -1,4 +1,4 @@
-# Background
+# Lab 03: Euler Radioactive Decay
 ## ODE's
 This lab studied the integration of ordinary differential equations using the Euler Method. An ordinary differential equation is one that is dependent on only one variable: in our case time. If we know the starting position of our system, and how the system is changing with time, then we can use the Euler Method to step forward and predict where the system will exist at a certain point in the future. 
 
