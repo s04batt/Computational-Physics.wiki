@@ -61,3 +61,11 @@ Which resulted in an area calculation of 6.27644, very close to the theoretical 
 Even though our initial calculation was very accurate, we wanted to see if decreasing the x-array spacing would make it even closer to the theoretical value. So we increased the number of points in our x-array to 1000 over the same range, and reran the calculation. The results show a 0.00335 percent error, suggesting that the more intervals used over the same region of integration, the more accurate the integration. 
 
 ## Integral of Gaussian Distribution
+
+
+
+~~~python
+def mygauss(x,mean,sigma):
+  f=1/(np.sqrt(2*np.pi)*sigma) * np.exp(-0.5*(x-mean/sigma)**2)
+  return f
+~~~
