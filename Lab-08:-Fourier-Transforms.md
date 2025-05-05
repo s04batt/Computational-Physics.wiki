@@ -1,4 +1,4 @@
-## Goals
+## Part 1: Cosine Wave Transform
 This lab used Fourier Transforms to analyze various datatypes. Fourier transforms are a method by which to write a function using sine and cosine waves. We began with a basic summation of cosine waves to introduce the general theory behind the Fourier transforms. The general formula for a cosine wave is 
 
 $$f(t)=Acos(\omega t + \phi)$$
@@ -56,6 +56,25 @@ plt.grid()
 We run rfft on our sum wave to generate the respective amplitudes, setting power equal to the absolute value of the outputs. We then set up a range over which to calculate our frequencies, n, which we set as the length of our time array used to create the cosine wave functions. We then define a time step, dt, by simply taking the difference between successive time values. We then run rfftfreq to get our frequency data, and plot the power relative to the frequency. The results are shown in the graph below:
 
 ![image](https://github.com/user-attachments/assets/a7130cd9-186c-4711-8081-c6be61b6a683)
+
+To further illustrate the Fourier transform, we use numpy's inverse fft function to return the original wave. We then plot this, along with our original sum wave, to compare the results. 
+
+![image](https://github.com/user-attachments/assets/c2455cbc-c966-4019-b840-0bee4f2931cb)
+
+The Y-inverse function over plots the original sum wave almost perfectly, showing the effectiveness of these numpy transform functions. 
+
+## Periodicity of Sunspots
+Next, we used similar processes to analyze the periodicity of sunspots. Using !wget, we loaded in a datafile containing the number of observed sunspots per month since January 1749. The datafile contains two columns: month and number of sunspots. Using numpy's loadtxt command, we read in the file and reassign the column names to 'month' and 'nspots'. The figure below shows a basic plot of these two variables against each other:
+
+![image](https://github.com/user-attachments/assets/5eeaf83c-96a4-4807-9650-076663100c63)
+
+We then use the same process as Part 1 to calculate the amplitude and frequency values of the sunspots. The frequency values are converted to period by taking the inverse, and then the period converted to years. The number of sunspots are then plotted versus the respective period. 
+
+
+![image](https://github.com/user-attachments/assets/dc76a9cd-b8ac-44ca-85f3-7f4881ac1867)
+
+We see a sharp peak at around 11 years. 
+
 
 
 
