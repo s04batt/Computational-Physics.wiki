@@ -73,7 +73,53 @@ We then use the same process as Part 1 to calculate the amplitude and frequency 
 
 ![image](https://github.com/user-attachments/assets/dc76a9cd-b8ac-44ca-85f3-7f4881ac1867)
 
-We see a sharp peak at around 11 years. 
+We see a sharp peak at around 11 years, which is the known value of the solar cycle. 
+
+## Square Wave
+
+In this part, we created a square wave using the following code:
+
+~~~python
+T = 1# Period is 1 sec
+a0 = 1 # no DC offset
+w0= 2*np.pi/T
+t=np.linspace(0,4,500)
+# try adding 50 sine functions together
+# let the frequency increase each time, and
+# let the amplitude decrease as the frequency increases
+sum=0
+for i in range(1,100,2):
+  # compute a new sine function
+
+
+  sine=np.sin(i*t*w0)/i
+  sum += sine
+  # plot the sine versus time
+  plt.plot(t,sine)
+  # add the new function to the sum
+
+# plot the sumwave vs time
+plt.plot(t,sum,color='k')
+~~~
+
+The code uses a for loop to continually add sine functions together until the desired square wave is created. The square wave is shown below:
+
+![image](https://github.com/user-attachments/assets/fed4ce9e-9cc8-4676-88f0-0cd5e5b1ebb3)
+
+
+## Analyzing Sound
+
+You can also use Fourier transforms to analyze sound. In this section, we downloaded two files containing a note played on a piano and a trumpet. The graph below shows the waveforms of each instrument.
+
+![image](https://github.com/user-attachments/assets/c131e1fa-d68e-4c5b-8376-e907ff0bbd58)
+
+We then used our python Fourier functions to reduce the waveforms.
+
+![image](https://github.com/user-attachments/assets/06070ee5-37aa-4570-9896-ea50cc33aa58)
+
+![image](https://github.com/user-attachments/assets/4c9ca889-bd9d-4bb8-a5fd-fe3eaee8d4f5)
+
+Based on the graphs, it seems the piano is louder, but the trumpet has more harmonics.
 
 
 
